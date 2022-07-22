@@ -44,6 +44,6 @@ Session.cookieGetOptions = {}
 app.use(Session.initMiddleware())
 ```
 
-The `ctx.state.session` methods (such as `get`, `set`, `has`, and `deleteSession` are called the same way as before, but they are synchronous methods now, so you don't need to put `await` in front of them.
+The `ctx.state.session` methods (such as `get`, `set`, `has`, `flash` and `deleteSession` are called the same way as before, but they are synchronous methods now, so you don't need to put `await` in front of them.
 
 Also, `deleteSession()` no longer takes any arguments. You can only delete from within a session context now, you can no longer supply an ID or an Oak context.
