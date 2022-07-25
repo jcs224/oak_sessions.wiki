@@ -13,7 +13,11 @@ const redis = await connect({
 })
 
 const store = new RedisStore(redis)
-const session = new Session(store);
+const session = new Session(store, {
+  expireInSeconds: 900 // expire session in 15 minutes
+  cookieSetOptions: {}
+  cookieGetOptions: {}
+});
 
 // In your middleware
 app.use(session.initMiddleware())
@@ -33,15 +37,12 @@ const redis = await connect({
 
 const store = new RedisStore(redis);
 
-Session.store = store
-
-// This also goes for cookie options, session expirition, etc.
-Session.expiration = 900
-Session.cookieSetOptions = {}
-Session.cookieGetOptions = {}
-
-// Call `initMiddleware` statically. Very similar to before, but the method is static now (make sure the S in `Session` is capitalized)
-app.use(Session.initMiddleware())
+// Call `initMiddleware` statically, and feed the store and other options as arguments to `initMiddleware` (make sure the S in `Session` is capitalized)
+app.use(Session.initMiddleware(store, {
+  expireInSeconds: 900 // expire session in 15 minutes
+  cookieSetOptions: {}
+  cookieGetOptions: {}
+}))
 ```
 
 The `ctx.state.session` methods (such as `get`, `set`, `has`, `flash` and `deleteSession` are called the same way as before, but they are synchronous methods now, so you don't need to put `await` in front of them.
